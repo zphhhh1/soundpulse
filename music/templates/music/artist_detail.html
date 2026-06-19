@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load music_extras %}
+{% block title %}{{ artist.name }}{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'music:artist_list' %}">Исполнители</a></li>
+        <li class="breadcrumb-item active">{{ artist.name }}</li>
+    </ol>
+</nav>
+
+<div class="row">
+    <div class="col-lg-5 mb-4">
+        <div class="card">
+            <div class="card-header sp-card-header">
+                <h1 class="h4 mb-0">{{ artist.name }}</h1>
+                <span class="small">{{ artist.genre.name }} · {{ artist.country }}</span>
+            </div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between"><span>Подписчиков</span><strong>{{ artist.followers_count|compact }}</strong></li>
+                <li class="list-group-item d-flex justify-content-between"><span>Всего прослушиваний</span><strong>{{ artist.total_plays|compact }}</strong></li>
+                <li class="list-group-item d-flex justify-content-between"><span>Релизов</span><strong>{{ releases.count }}</strong></li>
+                <li class="list-group-item d-flex justify-content-between"><span>Вовлечённость</span><strong>{{ artist.engagement_rate }}%</strong></li>
+            </ul>
+            <div class="card-body">
+                {% if user.is_authenticated %}
+                    <form method="post" action="{% url 'music:toggle_subscription' artist.slug %}">
+                        {% csrf_token %}
+                        {% if is_subscribed %}
+                            <button class="btn btn-outline-secondary w-100"><i class="bi bi-bell-slash"></i> Не отслеживать</button>
+                        {% else %}
+                            <button class="btn btn-orange w-100"><i class="bi bi-bell"></i> Отслеживать</button>
+                        {% endif %}
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-outline-secondary w-100">Войдите, чтобы отслеживать</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-7 mb-4">
+        <div class="card h-100"><div class="card-body">
+            <h2 class="h5">Динамика популярности</h2>
+            {% if chart %}
+                <img src="{{ chart }}" alt="График популярности" class="img-fluid">
+            {% else %}
+                <p class="text-muted">Недостаточно замеров для построения графика.</p>
+            {% endif %}
+        </div></div>
+    </div>
+</div>
+
+<h2 class="h5 mb-3">Релизы</h2>
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+    <thead class="table-dark"><tr>
+        <th>Название</th><th>Дата</th><th>Прослушивания</th><th>Лайки</th><th>Вовлечённость</th><th></th>
+    </tr></thead>
+    <tbody>
+        {% for release in releases %}
+        <tr>
+            <td class="fw-semibold">{{ release.title }}</td>
+            <td>{{ release.release_date|date:"d.m.Y" }}</td>
+            <td>{{ release.plays_count|compact }}</td>
+            <td>{{ release.likes_count|compact }}</td>
+            <td>{{ release.engagement_rate }}%</td>
+            <td><a href="{{ release.get_absolute_url }}" class="btn btn-sm btn-outline-secondary">Подробнее</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="text-center text-muted py-3">Нет релизов.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

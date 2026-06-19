@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load music_extras %}
+{% block title %}Мои исполнители{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Мои исполнители</h1>
+<div class="row">
+{% for sub in subscriptions %}
+    <div class="col-md-6 col-lg-4 mb-3">
+        <div class="card h-100"><div class="card-body">
+            <h2 class="h5 mb-1"><a href="{{ sub.artist.get_absolute_url }}" class="text-decoration-none text-dark">{{ sub.artist.name }}</a></h2>
+            <div class="small text-muted mb-2">{{ sub.artist.genre.name }} · {{ sub.artist.followers_count|compact }} подписчиков</div>
+            <div class="small">Отслеживается с {{ sub.created_at|date:"d.m.Y" }}</div>
+        </div></div>
+    </div>
+{% empty %}
+    <p class="text-muted">Вы пока никого не отслеживаете. <a href="{% url 'music:artist_list' %}">Найти исполнителей</a>.</p>
+{% endfor %}
+</div>
+{% endblock %}

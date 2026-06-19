@@ -1,0 +1,49 @@
+:root {
+    --sp-orange: #ff5500;
+    --sp-dark: #1a1a1a;
+}
+
+body {
+    background-color: #f5f5f5;
+    color: #222;
+}
+
+.sp-navbar {
+    background-color: var(--sp-dark);
+    border-bottom: 3px solid var(--sp-orange);
+}
+
+.sp-accent { color: var(--sp-orange) !important; }
+
+.sp-hero {
+    background: linear-gradient(135deg, #ff5500 0%, #ff8a00 100%);
+    border-radius: 0.75rem;
+}
+
+.sp-card-header {
+    background-color: var(--sp-dark);
+    color: #fff;
+}
+
+.sp-footer {
+    background-color: var(--sp-dark);
+    color: #bbb;
+}
+
+.btn-orange {
+    --bs-btn-bg: var(--sp-orange);
+    --bs-btn-border-color: var(--sp-orange);
+    --bs-btn-hover-bg: #e64d00;
+    --bs-btn-hover-border-color: #e64d00;
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.table-dark { --bs-table-bg: var(--sp-dark); }
+
+.text-orange { color: var(--sp-orange); }

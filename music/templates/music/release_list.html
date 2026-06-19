@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load music_extras %}
+{% block title %}Релизы{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Релизы</h1>
+
+<form method="get" class="row g-2 mb-4 align-items-end">
+    <div class="col-md-4">
+        <label class="form-label small">Поиск</label>
+        <input type="text" name="q" value="{{ search }}" class="form-control" placeholder="Название или исполнитель">
+    </div>
+    <div class="col-md-3">
+        <label class="form-label small">Жанр</label>
+        <select name="genre" class="form-select">
+            <option value="">Все жанры</option>
+            {% for g in genres %}
+                <option value="{{ g.slug }}" {% if g.slug == selected_genre %}selected{% endif %}>{{ g.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label small">Сортировка</label>
+        <select name="order" class="form-select">
+            <option value="-release_date" {% if ordering == '-release_date' %}selected{% endif %}>Новее</option>
+            <option value="release_date" {% if ordering == 'release_date' %}selected{% endif %}>Старее</option>
+            <option value="-plays_count" {% if ordering == '-plays_count' %}selected{% endif %}>Прослушивания ↓</option>
+            <option value="-likes_count" {% if ordering == '-likes_count' %}selected{% endif %}>Лайки ↓</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-orange w-100" type="submit">Применить</button>
+    </div>
+</form>
+
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+    <thead class="table-dark"><tr>
+        <th>Название</th><th>Исполнитель</th><th>Жанр</th><th>Дата</th>
+        <th>Прослушивания</th><th>Лайки</th><th></th>
+    </tr></thead>
+    <tbody>
+        {% for release in releases %}
+        <tr>
+            <td class="fw-semibold">{{ release.title }}</td>
+            <td>{{ release.artist.name }}</td>
+            <td>{{ release.genre.name }}</td>
+            <td>{{ release.release_date|date:"d.m.Y" }}</td>
+            <td>{{ release.plays_count|compact }}</td>
+            <td>{{ release.likes_count|compact }}</td>
+            <td><a href="{{ release.get_absolute_url }}" class="btn btn-sm btn-outline-secondary">Открыть</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="text-center text-muted py-4">Релизы не найдены.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

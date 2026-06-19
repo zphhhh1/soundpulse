@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card"><div class="card-body">
+            <h1 class="h4 mb-3">Вход</h1>
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label">{{ field.label }}</label>
+                        <input type="{% if 'password' in field.name %}password{% else %}text{% endif %}"
+                               name="{{ field.name }}" class="form-control" required>
+                    </div>
+                {% endfor %}
+                {% if form.errors %}<div class="text-danger small mb-2">Неверный логин или пароль.</div>{% endif %}
+                <button class="btn btn-orange w-100" type="submit">Войти</button>
+            </form>
+            <p class="small mt-3 mb-0">Нет аккаунта? <a href="{% url 'register' %}">Регистрация</a></p>
+        </div></div>
+    </div>
+</div>
+{% endblock %}

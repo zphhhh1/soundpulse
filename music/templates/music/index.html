@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load music_extras %}
+{% block title %}SoundPulse — главная{% endblock %}
+{% block content %}
+<div class="p-5 mb-4 sp-hero text-white">
+    <div class="container-fluid py-3">
+        <h1 class="display-6 fw-bold">Следи за популярностью исполнителей</h1>
+        <p class="col-md-9 fs-6">
+            SoundPulse анализирует музыкальные релизы и отслеживает динамику популярности
+            исполнителей: рост подписчиков, прослушивания, вовлечённость аудитории по жанрам.
+        </p>
+        <a href="{% url 'music:discovery' %}" class="btn btn-light btn-lg">Подобрать исполнителей</a>
+        <a href="{% url 'music:analytics' %}" class="btn btn-outline-light btn-lg">Открыть аналитику</a>
+    </div>
+</div>
+
+<div class="row text-center mb-4">
+    <div class="col-md-4 mb-3"><div class="card h-100"><div class="card-body">
+        <div class="display-5 fw-bold text-orange">{{ total_artists }}</div>
+        <div class="text-muted">исполнителей</div>
+    </div></div></div>
+    <div class="col-md-4 mb-3"><div class="card h-100"><div class="card-body">
+        <div class="display-5 fw-bold text-orange">{{ total_releases }}</div>
+        <div class="text-muted">релизов</div>
+    </div></div></div>
+    <div class="col-md-4 mb-3"><div class="card h-100"><div class="card-body">
+        <div class="display-5 fw-bold text-orange">{{ total_genres }}</div>
+        <div class="text-muted">жанров</div>
+    </div></div></div>
+</div>
+
+<h2 class="h4 mb-3">Топ исполнителей по подписчикам</h2>
+<div class="row">
+    {% for artist in rising_artists %}
+        <div class="col-md-6 col-lg-4 mb-3">
+            <div class="card h-100"><div class="card-body">
+                <h3 class="h5 mb-1"><a href="{{ artist.get_absolute_url }}" class="text-decoration-none text-dark">{{ artist.name }}</a></h3>
+                <div class="small text-muted mb-2">{{ artist.genre.name }} · {{ artist.country }}</div>
+                <span class="badge bg-dark"><i class="bi bi-people"></i> {{ artist.followers_count|compact }}</span>
+            </div></div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

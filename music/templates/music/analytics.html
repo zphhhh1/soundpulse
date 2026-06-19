@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load music_extras %}
+{% block title %}Аналитика{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Аналитика популярности</h1>
+
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100"><div class="card-body">
+            <h2 class="h5">Прослушивания по жанрам</h2>
+            {% if plays_chart %}<img src="{{ plays_chart }}" class="img-fluid" alt="Прослушивания по жанрам">
+            {% else %}<p class="text-muted">Нет данных.</p>{% endif %}
+        </div></div>
+    </div>
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100"><div class="card-body">
+            <h2 class="h5">Вовлечённость по исполнителям</h2>
+            {% if engagement_chart %}<img src="{{ engagement_chart }}" class="img-fluid" alt="Вовлечённость">
+            {% else %}<p class="text-muted">Нет данных.</p>{% endif %}
+        </div></div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100"><div class="card-body">
+            <h2 class="h5">Сводка по жанрам</h2>
+            <div class="table-responsive">
+            <table class="table table-sm">
+                <thead><tr><th>Жанр</th><th>Релизов</th><th>Σ прослуш.</th><th>Ср. прослуш.</th><th>Ср. вовлеч.</th></tr></thead>
+                <tbody>
+                {% for row in genre_summary %}
+                    <tr>
+                        <td>{{ row.genre }}</td>
+                        <td>{{ row.releases }}</td>
+                        <td>{{ row.total_plays|compact }}</td>
+                        <td>{{ row.avg_plays|compact }}</td>
+                        <td>{{ row.avg_engagement }}%</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="5" class="text-center text-muted">Нет данных.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            </div>
+        </div></div>
+    </div>
+    <div class="col-lg-6 mb-4">
+        <div class="card h-100"><div class="card-body">
+            <h2 class="h5">Топ исполнителей по прослушиваниям</h2>
+            <div class="table-responsive">
+            <table class="table table-sm">
+                <thead><tr><th>Исполнитель</th><th>Релизов</th><th>Σ прослуш.</th><th>Ср. вовлеч.</th></tr></thead>
+                <tbody>
+                {% for row in top_artists %}
+                    <tr>
+                        <td>{{ row.artist }}</td>
+                        <td>{{ row.releases }}</td>
+                        <td>{{ row.total_plays|compact }}</td>
+                        <td>{{ row.avg_engagement }}%</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="4" class="text-center text-muted">Нет данных.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+            </div>
+        </div></div>
+    </div>
+</div>
+{% endblock %}
